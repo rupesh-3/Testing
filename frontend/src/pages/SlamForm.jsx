@@ -87,11 +87,21 @@ const SlamForm = ({ owner }) => {
         owner_id: owner.id,
         shareable_link_id: linkId || null,
       };
-      const response = await axios.post(`${API}/slams`, payload);
+      const response = await axios.post(`${API}/slams`, payload, {
+        timeout: 15000, // 15 second timeout
+      });
       toast.success("Slam entry created!");
-      navigate("/thank-you", { state: { slamId: response.data.id } });
+      // Navigate immediately after success
+      setTimeout(() => {
+        navigate("/thank-you", { state: { slamId: response.data.id } });
+      }, 500);
     } catch (error) {
-      toast.error("Failed to create slam entry");
+      console.error("Slam submission error:", error);
+      if (error.code === 'ECONNABORTED') {
+        toast.error("Request timeout. Please try again.");
+      } else {
+        toast.error("Failed to create slam entry");
+      }
     } finally {
       setLoading(false);
     }
