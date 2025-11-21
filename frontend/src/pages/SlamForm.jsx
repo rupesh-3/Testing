@@ -226,7 +226,7 @@ const SlamForm = ({ owner }) => {
                 <SelectTrigger data-testid="theme-select" className="mt-2 bg-amber-50/50 border-amber-300 text-amber-900">
                   <SelectValue />
                 </SelectTrigger>
-                <SelectContent>
+                <SelectContent className="z-50 bg-white">
                   <SelectItem value="notebook">📝 Notebook</SelectItem>
                   <SelectItem value="polaroid">📷 Polaroid</SelectItem>
                   <SelectItem value="cassette">📼 Cassette</SelectItem>
